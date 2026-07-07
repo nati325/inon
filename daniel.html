@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>דניאל תעבוד כבר 🚀 | ניהול לידים</title>
+    <!-- חיבור עיצוב -->
+    <link rel="stylesheet" href="style.css">
+    <!-- מודול אבטחה -->
+    <script src="auth.js"></script>
+    <!-- מודול בסיס הנתונים -->
+    <script src="database.js"></script>
+</head>
+<body>
+
+    <!-- תפריט ניווט עליון -->
+    <header>
+        <div class="nav-container">
+            <div class="logo-section">
+                <span style="font-size: 1.8rem;">🧠</span>
+                <span class="logo-text">LEAD BRAIN</span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">דשבורד ראשי</a></li>
+                    <li><a href="yinon.html">ינון המלך 👑</a></li>
+                    <li class="active"><a href="daniel.html">דניאל תעבוד כבר 🚀</a></li>
+                    <li><a href="links.html">מרכז קישורים 🔗</a></li>
+                    <li><a href="tips.html">טיפים לעסק 💡</a></li>
+                </ul>
+            </nav>
+            <div class="user-info">
+                <span style="color: var(--text-secondary); font-size: 0.9rem;">שלום, דניאל 🚀</span>
+                <button class="logout-btn" onclick="Auth.logout()">התנתק 🚪</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container animate-fade-in">
+        
+        <!-- באנר ייעודי לדניאל -->
+        <div class="welcome-banner" style="background: linear-gradient(135deg, rgba(157, 78, 221, 0.05), rgba(0,0,0,0.8)); border-color: rgba(157, 78, 221, 0.2);">
+            <div class="welcome-text page-header-daniel">
+                <h1>דניאל, תעבוד כבר! 🚀</h1>
+                <p>הלידים שמחכים רק לך. אל תתעכב, הזמן טס והעסק גדל!</p>
+            </div>
+            <div>
+                <span style="font-size: 4rem; animation: float 3s ease-in-out infinite; filter: drop-shadow(0 0 10px rgba(157, 78, 221, 0.3));">⚡</span>
+            </div>
+        </div>
+
+        <!-- מדדים מהירים של דניאל -->
+        <div class="kpi-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+            <div class="kpi-card daniel">
+                <div class="kpi-title">לידים לטיפולך המיידי</div>
+                <div class="kpi-value" id="daniel-count" style="color: var(--color-daniel);">0</div>
+                <div class="kpi-desc">אחוז מסך כל הלידים במערכת: <span id="daniel-share">0%</span></div>
+            </div>
+            <div class="kpi-card" style="border-color: rgba(255, 0, 127, 0.3);">
+                <div class="kpi-title">ציטוט מוטיבציה יומי 📈</div>
+                <div class="kpi-value" style="font-size: 1.1rem; font-weight: 500; height: 100%; display: flex; align-items: center; color: #ffb3d9; line-height: 1.4;">
+                    "ההבדל בין אדם מצליח לאחרים הוא לא חוסר כוח, אלא חוסר רצון." - תן בראש, דניאל!
+                </div>
+            </div>
+        </div>
+
+        <!-- סרגל חיפוש וסינון -->
+        <div class="actions-panel">
+            <div class="filters-group">
+                <div class="search-input-wrapper">
+                    <input type="text" id="searchInput" class="search-input" placeholder="חפש בלידים שלך לפי שם, טלפון או עיר..." oninput="renderDanielTable()">
+                </div>
+            </div>
+            <div style="color: var(--text-secondary); font-size: 0.95rem;">
+                מציג רק לידים משוייכים ל-<b>דניאל</b>
+            </div>
+        </div>
+
+        <!-- טבלת הלידים של דניאל -->
+        <div class="table-container">
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>שם מלא</th>
+                            <th>טלפון לשיחה מהירה</th>
+                            <th>עיר מגורים</th>
+                            <th>תאריך ושעה</th>
+                            <th>מקור הליד</th>
+                            <th>העברת בעלות ליד</th>
+                            <th>סטטוס עובד (משני)</th>
+                            <th>הערות שלך</th>
+                            <th>פעולות</th>
+                        </tr>
+                    </thead>
+                    <tbody id="danielTableBody">
+                        <!-- יוזן דינמית -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="noLeadsMessage" class="empty-state" style="display: none;">
+                <h3>אין לידים משוייכים כרגע. תעביר לעצמך לידים מהדף הראשי ותתחיל לעבוד! 😉</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        window.addEventListener('load', () => {
+            updatePage();
+            
+            // מאזין לעדכוני בסיס נתונים
+            window.addEventListener('storage', () => {
+                updatePage();
+            });
+        });
+
+        function updatePage() {
+            renderDanielTable();
+            updateStats();
+        }
+
+        function updateStats() {
+            const allLeads = Database.getLeads();
+            const danielLeads = allLeads.filter(l => l.status === 'דניאל');
+            
+            document.getElementById('daniel-count').textContent = danielLeads.length;
+            
+            const pct = allLeads.length > 0 ? Math.round((danielLeads.length / allLeads.length) * 100) : 0;
+            document.getElementById('daniel-share').textContent = `${pct}%`;
+        }
+
+        function renderDanielTable() {
+            const tableBody = document.getElementById('danielTableBody');
+            const noLeadsMsg = document.getElementById('noLeadsMessage');
+            const searchVal = document.getElementById('searchInput').value.toLowerCase().trim();
+
+            const allLeads = Database.getLeads();
+            // סינון רק לידים של דניאל ושעונים על החיפוש
+            const danielLeads = allLeads.filter(lead => {
+                if (lead.status !== 'דניאל') return false;
+                
+                const matchSearch = !searchVal || 
+                    (lead.fullName && lead.fullName.toLowerCase().includes(searchVal)) ||
+                    (lead.phone && lead.phone.includes(searchVal)) ||
+                    (lead.city && lead.city.toLowerCase().includes(searchVal));
+
+                return matchSearch;
+            });
+
+            tableBody.innerHTML = '';
+
+            if (danielLeads.length === 0) {
+                noLeadsMsg.style.display = 'block';
+                return;
+            }
+
+            noLeadsMsg.style.display = 'none';
+
+            danielLeads.forEach(lead => {
+                const tr = document.createElement('tr');
+                
+                const dateObj = new Date(lead.createdAt);
+                const formattedDate = dateObj.toLocaleDateString('he-IL', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric'
+                }) + ' ' + dateObj.toLocaleTimeString('he-IL', {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                // הגדרת סלקטור סטטוס עובד
+                const subStatusHTML = `
+                    <select class="status-select-table" style="border-color: #ff007f; background: rgba(0,0,0,0.6);" onchange="changeCandidateStatus('${lead.id}', this.value)">
+                        <option value="" ${!lead.candidateStatus ? 'selected' : ''}>-- בחר סטטוס --</option>
+                        <option value="נשלח לסוכנות" ${lead.candidateStatus === 'נשלח לסוכנות' ? 'selected' : ''}>נשלח לסוכנות</option>
+                        <option value="פניתי אליו" ${lead.candidateStatus === 'פניתי אליו' ? 'selected' : ''}>פניתי אליו</option>
+                        <option value="עובד לא רלוונטי" ${lead.candidateStatus === 'עובד לא רלוונטי' ? 'selected' : ''}>עובד לא רלוונטי</option>
+                        <option value="עובד לא זמין" ${lead.candidateStatus === 'עובד לא זמין' ? 'selected' : ''}>עובד לא זמין</option>
+                        <option value="סגרתי את הבן זונה" ${lead.candidateStatus === 'סגרתי את הבן זונה' ? 'selected' : ''}>סגרתי את הבן זונה 🏆</option>
+                    </select>
+                `;
+
+                tr.innerHTML = `
+                    <td style="font-weight: 500;">${lead.fullName}</td>
+                    <td>
+                        <a href="tel:${lead.phone}" class="call-btn" style="background: rgba(199, 125, 255, 0.1); color: var(--color-daniel); border-color: rgba(199, 125, 255, 0.3);">
+                            📞 ${lead.phone}
+                        </a>
+                    </td>
+                    <td>${lead.city}</td>
+                    <td style="font-size: 0.85rem; color: var(--text-secondary);">${formattedDate}</td>
+                    <td><span class="status-badge" style="background: rgba(255,255,255,0.05); color: var(--text-primary); border: 1px solid var(--border-color);">${lead.leadSource}</span></td>
+                    <td>
+                        <select class="status-select-table" onchange="changeStatus('${lead.id}', this.value)">
+                            <option value="דניאל" selected>דניאל</option>
+                            <option value="טרם שויך">טרם שויך</option>
+                            <option value="ינון">ינון המלך</option>
+                        </select>
+                    </td>
+                    <td>${subStatusHTML}</td>
+                    <td>
+                        <input type="text" value="${lead.notes || ''}" 
+                               placeholder="הוסף הערה..." 
+                               style="background: transparent; border: none; border-bottom: 1px dashed rgba(255,255,255,0.1); color: var(--text-primary); font-size: 0.9rem; padding: 4px; width: 100%; outline: none;"
+                               onchange="updateNotes('${lead.id}', this.value)">
+                    </td>
+                    <td>
+                        <button class="delete-btn" onclick="deleteLead('${lead.id}')">מחק 🗑</button>
+                    </td>
+                `;
+
+                tableBody.appendChild(tr);
+            });
+        }
+
+        function changeStatus(id, newStatus) {
+            Database.updateLeadStatus(id, newStatus);
+            updatePage();
+        }
+
+        function changeCandidateStatus(id, newCandidateStatus) {
+            Database.updateLeadCandidateStatus(id, newCandidateStatus);
+            updatePage();
+        }
+
+        function updateNotes(id, notes) {
+            Database.updateLeadNotes(id, notes);
+        }
+
+        function deleteLead(id) {
+            if (confirm('האם אתה בטוח שברצונך למחוק מועמד זה מהמערכת?')) {
+                Database.deleteLead(id);
+                updatePage();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>התחברות | מערכת מוח לידים</title>
+    <!-- חיבור עיצוב -->
+    <link rel="stylesheet" href="style.css">
+    <!-- מודול אבטחה (חייב להטען ראשון) -->
+    <script src="auth.js"></script>
+</head>
+<body>
+
+    <div class="login-wrapper">
+        <div class="login-card animate-fade-in">
+            <span class="login-logo">🐌</span>
+            <h2>מערכת ניהול לידים מרכזית</h2>
+            <p>אנא הזן את סיסמת הכניסה המאובטחת</p>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label for="password" class="input-label">סיסמת גישה</label>
+                    <input type="password" id="password" class="input-control-full" placeholder="הקלד סיסמה..." required autofocus>
+                </div>
+                
+                <div id="errorMessage" style="color: var(--danger); margin-bottom: 15px; font-weight: 500; display: none;">
+                    ❌ סיסמה שגויה, נסה שוב!
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 12px;">כניסה למערכת 🚀</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin(event) {
+            event.preventDefault();
+            const passwordInput = document.getElementById('password').value;
+            const errorMsg = document.getElementById('errorMessage');
+            
+            // שימוש בפונקציית ההתחברות של Auth
+            const success = Auth.login(passwordInput);
+            
+            if (success) {
+                errorMsg.style.display = 'none';
+                // הפנייה ישירות לדשבורד
+                window.location.href = 'index.html';
+            } else {
+                errorMsg.style.display = 'block';
+                document.getElementById('password').value = '';
+                document.getElementById('password').focus();
+            }
+        }
+    </script>
+</body>
+</html>

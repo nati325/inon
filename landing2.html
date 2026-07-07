@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <!-- תיוגי Meta מותאמים לפייסבוק (Facebook Link Preview) -->
+    <meta property="og:title" content="משרות בשכר גבוה - 10,000 עד 18,000 ש&quot;ח!">
+    <meta property="og:description" content="מאות משרות מבוקשות בכל הארץ עם תנאים מעולים והתחלה מיידית! שלח פרטים כאן.">
+    <meta property="og:image" content="landing_high_salary.jpg">
+    <meta property="og:type" content="website">
+    
+    <title>משרות בשכר גבוה | גיוס מהיר</title>
+    
+    <!-- חיבור עיצוב גלובלי -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- מודול בסיס הנתונים -->
+    <script src="database.js"></script>
+
+    <style>
+        /* התאמות עיצוב ספציפיות לעמוד מובייל קיצוני ומהיר */
+        body {
+            background-color: #080c14;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+        }
+
+        .landing-container {
+            width: 100%;
+            max-width: 480px; /* התאמה אופטימלית לטלפונים ניידים */
+            background: #0f172a;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            min-height: 100vh;
+        }
+
+        /* תמונת הקמפיין בראש העמוד */
+        .campaign-banner {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-bottom: 3px solid #ff5e36;
+        }
+
+        .form-section {
+            padding: 25px 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-title-group {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .form-title-group h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .form-title-group p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* שדות קלט מותאמי מובייל ונגישות */
+        .mobile-input-group {
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .mobile-input-group label {
+            display: block;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .mobile-input {
+            width: 100%;
+            height: 52px; /* גובה נוח ללחיצת אצבע במובייל */
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #fff;
+            padding: 0 15px;
+            font-size: 1.05rem;
+            outline: none;
+            transition: var(--transition);
+            direction: rtl;
+        }
+
+        /* אפקט פוקוס נגיש */
+        .mobile-input:focus {
+            border-color: #ff5e36;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 3px rgba(255, 94, 54, 0.3);
+        }
+
+        /* כפתור הגשה מותאם מובייל */
+        .submit-btn-mobile {
+            width: 100%;
+            height: 56px;
+            background: var(--primary-gradient);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(255, 94, 54, 0.3);
+        }
+
+        .submit-btn-mobile:active {
+            transform: scale(0.98);
+        }
+
+        .submit-btn-mobile:focus {
+            outline: 3px solid #fff;
+            outline-offset: 2px;
+        }
+
+        /* מסך הצלחה מובנה */
+        .success-box {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            animation: float 3s ease-in-out infinite;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .success-box h2 {
+            color: #10b981;
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .success-box p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* עיצוב כפתור התחברות קטן למנהלים */
+        .admin-footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0,0,0,0.2);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .admin-footer a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .admin-footer a:hover {
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+
+    <main class="landing-container" role="main">
+        <!-- תמונת הקמפיין הראשית (Ad Banner) -->
+        <img src="landing_high_salary.jpg" class="campaign-banner" alt="מודעה: משרות עם שכר גבוה, 10,000 עד 18,000 שח, נהגים, מחסנאים, שירות לקוחות, טכנאים, אדמיניסטרציה ועוד" aria-hidden="false">
+
+        <!-- אזור הטופס -->
+        <section class="form-section" aria-labelledby="form-heading">
+            
+            <div id="formContainer">
+                <div class="form-title-group">
+                    <h1 id="form-heading">הגשת מועמדות מהירה</h1>
+                    <p>השאר פרטים ונציג גיוס יחזור אליך תוך מספר דקות!</p>
+                </div>
+
+                <form id="leadForm" onsubmit="handleLeadSubmit(event)" aria-label="טופס הגשת מועמדות למשרה בשכר גבוה">
+                    <!-- שם מלא -->
+                    <div class="mobile-input-group">
+                        <label for="fullName">שם מלא (פרטי ומשפחה)</label>
+                        <input 
+                            type="text" 
+                            id="fullName" 
+                            class="mobile-input" 
+                            placeholder="הקלד את שמך המלא..." 
+                            autocomplete="name" 
+                            required 
+                            aria-required="true"
+                            aria-label="שם מלא"
+                        >
+                    </div>
+
+                    <!-- טלפון מועמד -->
+                    <div class="mobile-input-group">
+                        <label for="phone">מספר טלפון נייד</label>
+                        <input 
+                            type="tel" 
+                            id="phone" 
+                            class="mobile-input" 
+                            placeholder="למשל: 0501234567" 
+                            autocomplete="tel" 
+                            required 
+                            aria-required="true"
+                            aria-label="מספר טלפון נייד"
+                            inputmode="numeric"
+                        >
+                    </div>
+
+                    <!-- עיר מגורים -->
+                    <div class="mobile-input-group">
+                        <label for="city">עיר מגורים</label>
+                        <input 
+                            type="text" 
+                            id="city" 
+                            class="mobile-input" 
+                            placeholder="באיזו עיר אתה גר?" 
+                            autocomplete="address-level2" 
+                            required 
+                            aria-required="true"
+                            aria-label="עיר מגורים"
+                        >
+                    </div>
+
+                    <!-- כפתור הגשה -->
+                    <button type="submit" class="submit-btn-mobile" aria-label="לחץ לשליחת הפרטים והגשת מועמדות">
+                        שליחת מועמדות מהירה 🚀
+                    </button>
+                </form>
+            </div>
+
+            <!-- הודעת הצלחה לאחר רישום -->
+            <div id="successBox" class="success-box animate-fade-in" role="status" aria-live="polite">
+                <span class="success-icon">🎉</span>
+                <h2>הפרטים שלך נקלטו בהצלחה!</h2>
+                <p>
+                    תודה על הגשת המועמדות.
+                    <br>
+                    נציג גיוס כבר מתחיל לעבור על הפרטים ויתקשר אליך בהקדם.
+                </p>
+                <button onclick="resetLandingForm()" class="btn-primary" style="width: 100%; height: 50px; background: rgba(255,255,255,0.05); color: var(--text-primary); border: 1px solid var(--border-color); font-size: 1rem;">
+                    שליחה של מועמד נוסף
+                </button>
+            </div>
+
+        </section>
+
+        <!-- פוטר מנהלתי קטן -->
+        <footer class="admin-footer">
+            <a href="index.html" rel="nofollow">🔒 כניסת מנהלים למערכת</a>
+        </footer>
+    </main>
+
+    <script>
+        // הרצה עם טעינת הדף: הגדלת מונה הכניסות עבור דף זה
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.Database) {
+                Database.incrementView('דף נחיתה שכר גבוה');
+            }
+
+            // חסימת הקלדת אותיות בשדה הטלפון בזמן אמת במובייל
+            const phoneInput = document.getElementById('phone');
+            
+            // מניעת הקלדת תווים שאינם מספרים
+            phoneInput.addEventListener('keypress', (e) => {
+                if (!/[0-9]/.test(e.key)) {
+                    e.preventDefault();
+                }
+            });
+
+            // ניקוי הדבקות או הזנות לא חוקיות (לדוגמה מהעתק-הדבק)
+            phoneInput.addEventListener('input', (e) => {
+                e.target.value = e.target.value.replace(/[^0-9]/g, '');
+            });
+        });
+
+        // שליחת הטופס ויצירת הליד במערכת
+        function handleLeadSubmit(event) {
+            event.preventDefault();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const city = document.getElementById('city').value.trim();
+
+            // ולידציה של מספר טלפון ישראלי (בין 9 ל-10 ספרות, חייב להתחיל ב-0)
+            if (!/^0[0-9]{8,9}$/.test(phone)) {
+                alert('נא להזין מספר טלפון נייד תקין (למשל: 0501234567)');
+                document.getElementById('phone').focus();
+                return;
+            }
+
+            // שמירת הליד בבסיס הנתונים המרכזי עם מקור ייעודי לדף
+            if (window.Database) {
+                Database.addLead({
+                    fullName: fullName,
+                    phone: phone,
+                    city: city,
+                    leadSource: 'דף נחיתה שכר גבוה',
+                    status: 'טרם שויך'
+                });
+            }
+
+            // שליחת מייל מעוצב למנהלים ברקע (שקטה ללא הפרעה למועמד)
+            fetch("https://formsubmit.co/ajax/msinondaniel@gmail.com", {
+                method: "POST",
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    "שם מלא": fullName,
+                    "מספר טלפון": phone,
+                    "עיר מגורים": city,
+                    "מקור הליד": "דף נחיתה שכר גבוה",
+                    "_subject": `🔥 ליד חדש: ${fullName} (משרות בשכר גבוה)`
+                })
+            }).catch(err => console.error("Error sending email:", err));
+
+            // הצגת הודעת הצלחה בלבד והסתרת הטופס
+            document.getElementById('formContainer').style.display = 'none';
+            document.getElementById('successBox').style.display = 'block';
+        }
+
+        // אפשרות שליחה נוספת מתוך דף הנחיתה
+        function resetLandingForm() {
+            document.getElementById('leadForm').reset();
+            document.getElementById('formContainer').style.display = 'block';
+            document.getElementById('successBox').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

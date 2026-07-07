@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מרכז קישורים | ניהול לידים</title>
+    <!-- חיבור עיצוב -->
+    <link rel="stylesheet" href="style.css">
+    <!-- מודול אבטחה -->
+    <script src="auth.js"></script>
+    <!-- מודול בסיס הנתונים -->
+    <script src="database.js"></script>
+</head>
+<body>
+
+    <!-- תפריט ניווט עליון -->
+    <header>
+        <div class="nav-container">
+            <div class="logo-section">
+                <span style="font-size: 1.8rem;">🧠</span>
+                <span class="logo-text">LEAD BRAIN</span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">דשבורד ראשי</a></li>
+                    <li><a href="yinon.html">ינון המלך 👑</a></li>
+                    <li><a href="daniel.html">דניאל תעבוד כבר 🚀</a></li>
+                    <li class="active"><a href="links.html">מרכז קישורים 🔗</a></li>
+                    <li><a href="tips.html">טיפים לעסק 💡</a></li>
+                </ul>
+            </nav>
+            <div class="user-info">
+                <span style="color: var(--text-secondary); font-size: 0.9rem;">מנהל מערכת</span>
+                <button class="logout-btn" onclick="Auth.logout()">התנתק 🚪</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container animate-fade-in">
+        
+        <!-- באנר כותרת -->
+        <div class="welcome-banner" style="border-color: #ff007f; background: linear-gradient(135deg, rgba(255, 0, 127, 0.05), rgba(0, 0, 0, 0.8));">
+            <div class="welcome-text">
+                <h1>מרכז קישורים של דפי הנחיתה 🔗</h1>
+                <p>כאן מרוכזים כל דפי הנחיתה המחוברים ל"מוח". תוכל לראות כניסות, לידים ואחוזי המרה, ולהעתיק קישורים מהירים עבור קמפיינים בפייסבוק.</p>
+            </div>
+            <div>
+                <span style="font-size: 4rem; filter: drop-shadow(0 0 10px #ff007f);">📊</span>
+            </div>
+        </div>
+
+        <!-- גריד כרטיסיות דפי נחיתה -->
+        <div class="links-grid">
+            
+            <!-- דף 1: ללא ניסיון -->
+            <div class="link-card animate-fade-in" style="border-color: rgba(255, 0, 127, 0.3);">
+                <div class="link-card-header">
+                    <span class="link-icon">🔥</span>
+                    <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+                        <span class="link-stat" id="stat-hotels-views" style="background: rgba(255, 255, 255, 0.05); color: var(--text-secondary);">0 כניסות</span>
+                        <span class="link-stat" id="stat-hotels-leads" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">0 לידים</span>
+                        <span class="link-stat" id="stat-hotels-cr" style="background: var(--secondary-gradient); color: white; font-weight: 700; text-shadow: 0 1px 3px rgba(0,0,0,0.3);">0% המרה</span>
+                    </div>
+                </div>
+                <div class="link-card-body" style="margin-top: -10px;">
+                    <h3>דף נחיתה: דרושים ללא ניסיון</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">עמוד קמפיין מובייל אופטימלי לפייסבוק. ממוקד בחיילים משוחררים ומחפשי עבודה ללא ניסיון קודם.</p>
+                </div>
+                <div class="link-card-footer">
+                    <a href="landing1.html" target="_blank" class="btn-link-action">פתח דף נחיתה 🔗</a>
+                    <button onclick="copyLink('landing1.html', this)" class="btn-copy-link">העתק קישור 📋</button>
+                </div>
+            </div>
+
+            <!-- דף 2: שכר גבוה -->
+            <div class="link-card animate-fade-in" style="animation-delay: 0.1s; border-color: rgba(255, 0, 127, 0.3);">
+                <div class="link-card-header">
+                    <span class="link-icon">💰</span>
+                    <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+                        <span class="link-stat" id="stat-security-views" style="background: rgba(255, 255, 255, 0.05); color: var(--text-secondary);">0 כניסות</span>
+                        <span class="link-stat" id="stat-security-leads" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">0 לידים</span>
+                        <span class="link-stat" id="stat-security-cr" style="background: var(--secondary-gradient); color: white; font-weight: 700; text-shadow: 0 1px 3px rgba(0,0,0,0.3);">0% המרה</span>
+                    </div>
+                </div>
+                <div class="link-card-body" style="margin-top: -10px;">
+                    <h3>דף נחיתה: משרות בשכר גבוה</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">עמוד קמפיין מובייל אופטימלי לפייסבוק. מיועד למחפשי עבודה במשרות רווחיות במגוון תחומים מבוקשים.</p>
+                </div>
+                <div class="link-card-footer">
+                    <a href="landing2.html" target="_blank" class="btn-link-action">פתח דף נחיתה 🔗</a>
+                    <button onclick="copyLink('landing2.html', this)" class="btn-copy-link">העתק קישור 📋</button>
+                </div>
+            </div>
+
+            <!-- דף 3: משרות בכל הארץ -->
+            <div class="link-card animate-fade-in" style="animation-delay: 0.2s; border-color: rgba(255, 0, 127, 0.3);">
+                <div class="link-card-header">
+                    <span class="link-icon">🌍</span>
+                    <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+                        <span class="link-stat" id="stat-preferred-views" style="background: rgba(255, 255, 255, 0.05); color: var(--text-secondary);">0 כניסות</span>
+                        <span class="link-stat" id="stat-preferred-leads" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">0 לידים</span>
+                        <span class="link-stat" id="stat-preferred-cr" style="background: var(--secondary-gradient); color: white; font-weight: 700; text-shadow: 0 1px 3px rgba(0,0,0,0.3);">0% המרה</span>
+                    </div>
+                </div>
+                <div class="link-card-body" style="margin-top: -10px;">
+                    <h3>דף נחיתה: משרות בכל הארץ</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">עמוד קמפיין מובייל אופטימלי לפייסבוק. מיועד לגיוס כללי בכל התחומים ולכל רמות הניסיון בפריסה ארצית.</p>
+                </div>
+                <div class="link-card-footer">
+                    <a href="landing3.html" target="_blank" class="btn-link-action">פתח דף נחיתה 🔗</a>
+                    <button onclick="copyLink('landing3.html', this)" class="btn-copy-link">העתק קישור 📋</button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        window.addEventListener('load', () => {
+            updateLeadCounters();
+            
+            // עדכון בלייב אם נכנס ליד או כניסה ברקע
+            window.addEventListener('storage', () => {
+                updateLeadCounters();
+            });
+        });
+
+        // פונקציית העתקה נוחה עם מנגנון גיבוי לדפדפנים וסביבות עבודה לוקאליות
+        function copyLink(fileName, button) {
+            const fullUrl = window.location.origin + window.location.pathname.replace('links.html', fileName);
+            
+            navigator.clipboard.writeText(fullUrl).then(() => {
+                showSuccessFeedback(button);
+            }).catch(err => {
+                console.warn("Clipboard API blocked, using fallback copier:", err);
+                // מנגנון גיבוי (Fallback) מוכח
+                const tempInput = document.createElement("input");
+                tempInput.value = fullUrl;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand("copy");
+                document.body.removeChild(tempInput);
+                showSuccessFeedback(button);
+            });
+        }
+
+        function showSuccessFeedback(button) {
+            const originalText = button.textContent;
+            button.textContent = "הועתק! ✓";
+            button.style.background = "#10b981"; // ירוק הצלחה
+            button.style.color = "white";
+            
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.style.background = "var(--primary-gradient)";
+                button.style.color = "black";
+            }, 1500);
+        }
+
+        function updateLeadCounters() {
+            if (!window.Database) return;
+            
+            const leads = Database.getLeads();
+            const viewsStats = Database.getViewStats();
+
+            // 1. הגדרת המקורות
+            const srcHotels = 'דף נחיתה ללא ניסיון';
+            const srcSecurity = 'דף נחיתה שכר גבוה';
+            const srcPreferred = 'דף נחיתה משרות בכל הארץ';
+
+            // 2. ספירת לידים
+            const hotelsLeads = leads.filter(l => l.leadSource === srcHotels).length;
+            const securityLeads = leads.filter(l => l.leadSource === srcSecurity).length;
+            const preferredLeads = leads.filter(l => l.leadSource === srcPreferred).length;
+
+            // 3. ספירת כניסות
+            const hotelsViews = viewsStats[srcHotels] || 0;
+            const securityViews = viewsStats[srcSecurity] || 0;
+            const preferredViews = viewsStats[srcPreferred] || 0;
+
+            // 4. חישוב אחוזי המרה
+            const hotelsCR = Database.getConversionRate(srcHotels);
+            const securityCR = Database.getConversionRate(srcSecurity);
+            const preferredCR = Database.getConversionRate(srcPreferred);
+
+            // 5. עדכון ה-UI
+            // דף ללא ניסיון
+            document.getElementById('stat-hotels-views').textContent = `${hotelsViews} כניסות`;
+            document.getElementById('stat-hotels-leads').textContent = `${hotelsLeads} לידים`;
+            document.getElementById('stat-hotels-cr').textContent = `${hotelsCR}% המרה`;
+
+            // דף אבטחה
+            document.getElementById('stat-security-views').textContent = `${securityViews} כניסות`;
+            document.getElementById('stat-security-leads').textContent = `${securityLeads} לידים`;
+            document.getElementById('stat-security-cr').textContent = `${securityCR}% המרה`;
+
+            // דף עבודה מועדפת (משרות בכל הארץ)
+            document.getElementById('stat-preferred-views').textContent = `${preferredViews} כניסות`;
+            document.getElementById('stat-preferred-leads').textContent = `${preferredLeads} לידים`;
+            document.getElementById('stat-preferred-cr').textContent = `${preferredCR}% המרה`;
+        }
+    </script>
+</body>
+</html>

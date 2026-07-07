@@ -1,87 +1,589 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0c1f3f">
-  <title>M&amp;S | השמה וגיוס</title>
-  <meta name="description" content="M&S — אלפי משרות פנויות. השאר פרטים ונחזור אליך עוד היום.">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="he_IL">
-  <meta property="og:title" content="M&S | מצא עבודה">
-  <meta property="og:description" content="אלפי משרות פנויות. השאר פרטים ונחזור אליך עוד היום.">
-  <meta property="og:url" content="https://nati325.github.io/inon/">
-  <meta property="og:image" content="https://nati325.github.io/inon/share.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="M&S השמה וגיוס - מחפש עבודה?">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="M&S | מצא עבודה">
-  <meta name="twitter:description" content="אלפי משרות פנויות. השאר פרטים ונחזור אליך עוד היום.">
-  <meta name="twitter:image" content="https://nati325.github.io/inon/share.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>דשבורד מרכזי | מוח לידים</title>
+    <!-- חיבור עיצוב -->
+    <link rel="stylesheet" href="style.css">
+    <!-- מודול אבטחה מונע טעינה לא מורשית -->
+    <script src="auth.js"></script>
+    <!-- מודול בסיס הנתונים -->
+    <script src="database.js"></script>
+    <!-- ספריית הגרפים Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
-  <a href="https://wa.me/972535227103" class="whatsapp" target="_blank" rel="noopener" aria-label="וואטסאפ">
-    <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-    </svg>
-  </a>
-
-  <main class="page">
-    <header class="brand">
-      <div class="logo-lockup">
-        <div class="logo">
-          <span class="logo-letter">M</span>
-          <span class="logo-amp">&amp;</span>
-          <span class="logo-letter">S</span>
+    <!-- תפריט ניווט עליון -->
+    <header>
+        <div class="nav-container">
+            <div class="logo-section">
+                <span style="font-size: 1.8rem;">🧠</span>
+                <span class="logo-text">LEAD BRAIN</span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li class="active"><a href="index.html">דשבורד ראשי</a></li>
+                    <li><a href="yinon.html">ינון המלך 👑</a></li>
+                    <li><a href="daniel.html">דניאל תעבוד כבר 🚀</a></li>
+                    <li><a href="links.html">מרכז קישורים 🔗</a></li>
+                    <li><a href="tips.html">טיפים לעסק 💡</a></li>
+                </ul>
+            </nav>
+            <div class="user-info">
+                <span style="color: var(--text-secondary); font-size: 0.9rem;">מנהל מערכת</span>
+                <button class="logout-btn" onclick="Auth.logout()">התנתק 🚪</button>
+            </div>
         </div>
-        <span class="logo-line"></span>
-        <p class="logo-tag">השמה וגיוס</p>
-      </div>
     </header>
 
-    <section class="intro">
-      <h1>מצא עבודה</h1>
-      <p>אלפי משרות פנויות. נחזור אליך עוד היום.</p>
-    </section>
+    <div class="container animate-fade-in">
+        
+        <!-- חלק עליון: באנר ברוכים הבאים וקרוסלת מוטיבציה -->
+        <div class="top-section-grid">
+            <!-- באנר ברוכים הבאים ומפרגן -->
+            <div class="welcome-banner" style="border-color: #ff007f; background: linear-gradient(135deg, rgba(255, 0, 127, 0.05), rgba(0,0,0,0.8)); margin-bottom: 0;">
+                <div class="welcome-text">
+                    <h1>ברוכים הבאים ל<span class="highlight">מוח הלידים</span> המרכזי שלכם!</h1>
+                    <p>כאן תוכלו לנהל, לשייך ולעקוב אחר כל מועמד שמגיע מדפי הנחיתה שלכם בזמן אמת.</p>
+                </div>
+                <div>
+                    <button class="btn-primary" onclick="toggleAddLeadForm()">➕ הוספת ליד ידני</button>
+                </div>
+            </div>
 
-    <form id="form" class="form" novalidate>
-      <div class="field">
-        <label for="fullName">שם מלא</label>
-        <input type="text" id="fullName" required autocomplete="name">
-      </div>
-      <div class="field">
-        <label for="phone">טלפון</label>
-        <input type="tel" id="phone" required autocomplete="tel" inputmode="tel">
-      </div>
-      <div class="field">
-        <label for="field">תחום <span class="optional">(אופציונלי)</span></label>
-        <input type="text" id="field" placeholder="לדוגמה: הייטק, מכירות...">
-      </div>
-      <div class="field">
-        <label for="city">עיר</label>
-        <input type="text" id="city" required>
-      </div>
-      <button type="button" id="submitBtn">שלח</button>
-    </form>
+            <!-- קרוסלת תמונות מוטיבציה -->
+            <div class="motivation-carousel-card">
+                <div class="carousel-title">🔥 סמנכ"ל מוטיבציה ואנרגיה 🔥</div>
+                <div class="carousel-viewport">
+                    <div class="carousel-slide active">
+                        <img src="motivation1.jpg" alt="ינון המלך">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="motivation2.jpg" alt="ינון המלך">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="motivation3.png" alt="ינון המלך">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="motivation4.png" alt="ינון המלך">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="motivation5.jpg" alt="ינון המלך">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="motivation6.png" alt="ינון המלך">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="motivation7.png" alt="ינון המלך">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="motivation8.jpg" alt="ינון המלך">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="motivation9.png" alt="ינון המלך">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="motivation10.png" alt="ינון המלך">
+                    </div>
+                </div>
+            </div>
+        </div>
 
-    <div id="success" class="success" hidden>
-      <p class="success-title">תודה רבה</p>
-      <p class="success-text">נחזור אליך בהקדם</p>
+        <!-- כרטיסיות מדדים KPI -->
+        <div class="kpi-grid">
+            <div class="kpi-card total">
+                <div class="kpi-title">סה"כ לידים במערכת</div>
+                <div class="kpi-value" id="stat-total">0</div>
+                <div class="kpi-desc">מכלל דפי הנחיתה והמקורות</div>
+            </div>
+            <div class="kpi-card views" style="border-color: rgba(0, 242, 254, 0.3);">
+                <div class="kpi-title">סה"כ כניסות לדפים</div>
+                <div class="kpi-value" id="stat-views" style="color: #00f2fe; text-shadow: 0 0 5px rgba(0, 242, 254, 0.4);">0</div>
+                <div class="kpi-desc">קליקים ייחודיים בדפי הנחיתה</div>
+            </div>
+            <div class="kpi-card conversion" style="border-color: rgba(255, 0, 127, 0.3);">
+                <div class="kpi-title">אחוז המרה כללי</div>
+                <div class="kpi-value" id="stat-conversion-rate" style="color: #ff007f; text-shadow: 0 0 5px rgba(255, 0, 127, 0.4);">0%</div>
+                <div class="kpi-desc">יחס לידים לעומת כניסות</div>
+            </div>
+            <div class="kpi-card yinon">
+                <div class="kpi-title">לידים של ינון המלך</div>
+                <div class="kpi-value" id="stat-yinon" style="color: var(--color-yinon);">0</div>
+                <div class="kpi-desc" id="pct-yinon">0% מהסך הכל</div>
+            </div>
+            <div class="kpi-card daniel">
+                <div class="kpi-title">לידים של דניאל</div>
+                <div class="kpi-value" id="stat-daniel" style="color: var(--color-daniel);">0</div>
+                <div class="kpi-desc" id="pct-daniel">0% מהסך הכל</div>
+            </div>
+            <div class="kpi-card unassigned">
+                <div class="kpi-title">ממתינים לשיוך</div>
+                <div class="kpi-value" id="stat-unassigned" style="color: var(--color-unassigned);">0</div>
+                <div class="kpi-desc">לידים חדשים שטרם שוייכו</div>
+            </div>
+        </div>
+
+        <!-- פאנל גרפים ואנליטיקות -->
+        <div class="grid-3-cols" style="grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); margin-bottom: 30px; gap: 20px;">
+            <div class="add-lead-card" style="border-color: rgba(255, 0, 127, 0.15); margin-bottom: 0;">
+                <h3 style="color: #ff007f; font-size: 1.1rem; margin-bottom: 15px;">📈 פעילות לידים יומית (7 ימים אחרונים)</h3>
+                <div style="position: relative; height: 200px; width: 100%;">
+                    <canvas id="dailyActivityChart"></canvas>
+                </div>
+            </div>
+            <div class="add-lead-card" style="border-color: rgba(255, 0, 127, 0.15); margin-bottom: 0;">
+                <h3 style="color: #ff007f; font-size: 1.1rem; margin-bottom: 15px;">📊 התפלגות לידים לפי דפי נחיתה</h3>
+                <div style="position: relative; height: 200px; width: 100%; display: flex; justify-content: center;">
+                    <canvas id="sourceDistributionChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- טופס הוספה ידנית של ליד (מוסתר כברירת מחדל) -->
+        <div class="add-lead-card animate-fade-in" id="addLeadCard" style="display: none;">
+            <h3>הוספת מועמד חדש ידנית</h3>
+            <form id="addLeadForm" onsubmit="submitManualLead(event)">
+                <div class="grid-3-cols">
+                    <div class="input-group">
+                        <label class="input-label" for="manualName">שם מלא</label>
+                        <input type="text" id="manualName" class="input-control-full" required placeholder="למשל: ישראל ישראלי">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label" for="manualPhone">טלפון מועמד</label>
+                        <input type="tel" id="manualPhone" class="input-control-full" required placeholder="למשל: 0501234567">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label" for="manualCity">עיר מגורים</label>
+                        <input type="text" id="manualCity" class="input-control-full" required placeholder="למשל: תל אביב">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label" for="manualSource">מקור הליד / עמוד</label>
+                        <input type="text" id="manualSource" class="input-control-full" placeholder="למשל: הקלדה ידנית">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label" for="manualStatus">שיוך סטטוס</label>
+                        <select id="manualStatus" class="select-control" style="width: 100%; height: 50px;">
+                            <option value="טרם שויך">טרם שויך</option>
+                            <option value="ינון">ינון</option>
+                            <option value="דניאל">דניאל</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label" for="manualNotes">הערות</label>
+                        <input type="text" id="manualNotes" class="input-control-full" placeholder="הערה קצרה...">
+                    </div>
+                </div>
+                <div class="form-actions" style="gap: 10px;">
+                    <button type="button" class="btn-primary" style="background: rgba(255,255,255,0.05); color: var(--text-primary); border: 1px solid var(--border-color); box-shadow: none;" onclick="toggleAddLeadForm()">ביטול</button>
+                    <button type="submit" class="btn-primary">שמור ליד במערכת 💾</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- סרגל סינון וחיפוש -->
+        <div class="actions-panel">
+            <div class="filters-group">
+                <div class="search-input-wrapper">
+                    <input type="text" id="searchInput" class="search-input" placeholder="חפש לפי שם, טלפון או עיר..." oninput="filterAndRenderTable()">
+                </div>
+                <select id="statusFilter" class="select-control" onchange="filterAndRenderTable()">
+                    <option value="all">כל השיוכים</option>
+                    <option value="טרם שויך">טרם שויך</option>
+                    <option value="ינון">ינון</option>
+                    <option value="דניאל">דניאל</option>
+                </select>
+                <select id="sourceFilter" class="select-control" onchange="filterAndRenderTable()">
+                    <option value="all">כל דפי הנחיתה / מקורות</option>
+                </select>
+            </div>
+            <div>
+                <button class="delete-btn" style="background: rgba(239, 68, 68, 0.1); color: #fca5a5;" onclick="clearAllData()">🗑️ איפוס מאגר</button>
+            </div>
+        </div>
+
+        <!-- טבלת הלידים המרכזית -->
+        <div class="table-container">
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>שם מלא</th>
+                            <th>טלפון</th>
+                            <th>עיר מגורים</th>
+                            <th>תאריך ושעה</th>
+                            <th>מקור הליד</th>
+                            <th>שיוך ליד (סטטוס)</th>
+                            <th>סטטוס עובד (משני)</th>
+                            <th>הערות מנהל</th>
+                            <th>פעולות</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leadsTableBody">
+                        <!-- יוזן דינמית על ידי Javascript -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="noLeadsMessage" class="empty-state" style="display: none;">
+                <h3>לא נמצאו לידים התואמים את הסינון הנוכחי 🔍</h3>
+            </div>
+        </div>
+
     </div>
-  </main>
 
-  <footer class="footer">
-    <span>M&amp;S</span>
-    <a href="https://wa.me/972535227103" target="_blank" rel="noopener">053-5227103</a>
-  </footer>
+    <script>
+        let dailyChart = null;
+        let sourceChart = null;
 
-  <script src="script.js?v=4"></script>
+        // פונקציית עזר להחלפת נראות טופס הוספת הליד
+        function toggleAddLeadForm() {
+            const formCard = document.getElementById('addLeadCard');
+            if (formCard.style.display === 'none') {
+                formCard.style.display = 'block';
+                document.getElementById('manualName').focus();
+            } else {
+                formCard.style.display = 'none';
+                document.getElementById('addLeadForm').reset();
+            }
+        }
+
+        // טעינה ראשונית וחיבור מאזינים
+        window.addEventListener('load', () => {
+            initCharts();
+            updateDashboard();
+            populateSourceFilter();
+            initMotivationCarousel();
+            
+            // מאזין לאירועי שינוי ב-localStorage כדי להתעדכן בדפים אחרים
+            window.addEventListener('storage', () => {
+                updateDashboard();
+            });
+        });
+
+        // אתחול הגרפים
+        function initCharts() {
+            const ctxDaily = document.getElementById('dailyActivityChart').getContext('2d');
+            const ctxSource = document.getElementById('sourceDistributionChart').getContext('2d');
+
+            Chart.defaults.font.family = 'Rubik';
+            Chart.defaults.color = '#ffb3d9';
+
+            dailyChart = new Chart(ctxDaily, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'לידים שהתקבלו',
+                        data: [],
+                        borderColor: '#ff007f',
+                        backgroundColor: 'rgba(255, 0, 127, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.3,
+                        pointBackgroundColor: '#00f2fe',
+                        pointBorderColor: '#fff',
+                        pointRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { stepSize: 1 },
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+
+            sourceChart = new Chart(ctxSource, {
+                type: 'doughnut',
+                data: {
+                    labels: ['ללא ניסיון', 'שכר גבוה', 'משרות בכל הארץ', 'אחר'],
+                    datasets: [{
+                        data: [0, 0, 0, 0],
+                        backgroundColor: ['#ff007f', '#00f2fe', '#ffd700', '#9d4edd'],
+                        borderWidth: 1,
+                        borderColor: '#000000'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: {
+                                color: '#ffffff',
+                                font: { size: 11 }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // עדכון כל הנתונים בדשבורד ובגרפים
+        function updateDashboard() {
+            renderLeadsTable();
+            updateKPIs();
+            updateChartsData();
+        }
+
+        function updateChartsData() {
+            if (!dailyChart || !sourceChart) return;
+            const leads = Database.getLeads();
+
+            // 1. עדכון גרף יומי (7 ימים אחרונים)
+            const daysLabels = [];
+            const counts = [];
+            for (let i = 6; i >= 0; i--) {
+                const d = new Date();
+                d.setDate(d.getDate() - i);
+                daysLabels.push(d.toLocaleDateString('he-IL', { day: '2-digit', month: '2-digit' }));
+
+                const count = leads.filter(l => {
+                    const lDate = new Date(l.createdAt);
+                    return lDate.getDate() === d.getDate() &&
+                           lDate.getMonth() === d.getMonth() &&
+                           lDate.getFullYear() === d.getFullYear();
+                }).length;
+                counts.push(count);
+            }
+
+            dailyChart.data.labels = daysLabels;
+            dailyChart.data.datasets[0].data = counts;
+            dailyChart.update();
+
+            // 2. עדכון גרף התפלגות מקורות
+            const src1 = leads.filter(l => l.leadSource === 'דף נחיתה ללא ניסיון').length;
+            const src2 = leads.filter(l => l.leadSource === 'דף נחיתה שכר גבוה').length;
+            const src3 = leads.filter(l => l.leadSource === 'דף נחיתה משרות בכל הארץ').length;
+            const srcOther = leads.filter(l => l.leadSource !== 'דף נחיתה ללא ניסיון' && l.leadSource !== 'דף נחיתה שכר גבוה' && l.leadSource !== 'דף נחיתה משרות בכל הארץ').length;
+
+            sourceChart.data.datasets[0].data = [src1, src2, src3, srcOther];
+            sourceChart.update();
+        }
+
+        // עדכון סטטיסטיקות ה-KPIs
+        function updateKPIs() {
+            const leads = Database.getLeads();
+            const total = leads.length;
+            const yinonCount = leads.filter(l => l.status === 'ינון').length;
+            const danielCount = leads.filter(l => l.status === 'דניאל').length;
+            const unassignedCount = leads.filter(l => l.status === 'טרם שויך' || !l.status).length;
+            
+            // נתוני כניסות ואנליטיקה
+            const totalViews = Database.getTotalViews();
+            const conversionRate = totalViews > 0 ? ((total / totalViews) * 100).toFixed(1) : 0;
+
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-views').textContent = totalViews;
+            document.getElementById('stat-conversion-rate').textContent = `${conversionRate}%`;
+            document.getElementById('stat-yinon').textContent = yinonCount;
+            document.getElementById('stat-daniel').textContent = danielCount;
+            document.getElementById('stat-unassigned').textContent = unassignedCount;
+
+            // חישוב אחוזים לשיוכים
+            const yinonPct = total > 0 ? Math.round((yinonCount / total) * 100) : 0;
+            const danielPct = total > 0 ? Math.round((danielCount / total) * 100) : 0;
+
+            document.getElementById('pct-yinon').textContent = `${yinonPct}% מהסך הכל`;
+            document.getElementById('pct-daniel').textContent = `${danielPct}% מהסך הכל`;
+        }
+
+        // מילוי רשימת מקורות הלידים באופן דינמי
+        function populateSourceFilter() {
+            const leads = Database.getLeads();
+            const sources = [...new Set(leads.map(l => l.leadSource))].filter(Boolean);
+            const sourceFilter = document.getElementById('sourceFilter');
+            
+            const currentValue = sourceFilter.value;
+            sourceFilter.innerHTML = '<option value="all">כל דפי הנחיתה / מקורות</option>';
+            
+            sources.forEach(src => {
+                const opt = document.createElement('option');
+                opt.value = src;
+                opt.textContent = src;
+                sourceFilter.appendChild(opt);
+            });
+
+            if (sources.includes(currentValue)) {
+                sourceFilter.value = currentValue;
+            }
+        }
+
+        // סינון והצגה של הטבלה
+        function filterAndRenderTable() {
+            renderLeadsTable();
+        }
+
+        // רינדור טבלת הלידים על פי סינונים וחיפוש
+        function renderLeadsTable() {
+            const tableBody = document.getElementById('leadsTableBody');
+            const noLeadsMsg = document.getElementById('noLeadsMessage');
+            
+            const searchVal = document.getElementById('searchInput').value.toLowerCase().trim();
+            const statusVal = document.getElementById('statusFilter').value;
+            const sourceVal = document.getElementById('sourceFilter').value;
+
+            const allLeads = Database.getLeads();
+            
+            // סינון הלידים
+            const filteredLeads = allLeads.filter(lead => {
+                const matchSearch = !searchVal || 
+                    (lead.fullName && lead.fullName.toLowerCase().includes(searchVal)) ||
+                    (lead.phone && lead.phone.includes(searchVal)) ||
+                    (lead.city && lead.city.toLowerCase().includes(searchVal));
+
+                const matchStatus = statusVal === 'all' || lead.status === statusVal;
+                const matchSource = sourceVal === 'all' || lead.leadSource === sourceVal;
+
+                return matchSearch && matchStatus && matchSource;
+            });
+
+            tableBody.innerHTML = '';
+
+            if (filteredLeads.length === 0) {
+                noLeadsMsg.style.display = 'block';
+                return;
+            }
+
+            noLeadsMsg.style.display = 'none';
+
+            filteredLeads.forEach(lead => {
+                const tr = document.createElement('tr');
+                
+                const dateObj = new Date(lead.createdAt);
+                const formattedDate = dateObj.toLocaleDateString('he-IL', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric'
+                }) + ' ' + dateObj.toLocaleTimeString('he-IL', {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                // הגדרת סטטוס משני (סטטוס עובד) - מופיע רק אם שויך לינון או דניאל
+                let subStatusHTML = `<span style="color: var(--text-muted);">-</span>`;
+                if (lead.status === 'ינון' || lead.status === 'דניאל') {
+                    subStatusHTML = `
+                        <select class="status-select-table" style="border-color: #ff007f; background: rgba(0,0,0,0.6);" onchange="changeCandidateStatus('${lead.id}', this.value)">
+                            <option value="" ${!lead.candidateStatus ? 'selected' : ''}>-- בחר סטטוס --</option>
+                            <option value="נשלח לסוכנות" ${lead.candidateStatus === 'נשלח לסוכנות' ? 'selected' : ''}>נשלח לסוכנות</option>
+                            <option value="פניתי אליו" ${lead.candidateStatus === 'פניתי אליו' ? 'selected' : ''}>פניתי אליו</option>
+                            <option value="עובד לא רלוונטי" ${lead.candidateStatus === 'עובד לא רלוונטי' ? 'selected' : ''}>עובד לא רלוונטי</option>
+                            <option value="עובד לא זמין" ${lead.candidateStatus === 'עובד לא זמין' ? 'selected' : ''}>עובד לא זמין</option>
+                            <option value="סגרתי את הבן זונה" ${lead.candidateStatus === 'סגרתי את הבן זונה' ? 'selected' : ''}>סגרתי את הבן זונה 🏆</option>
+                        </select>
+                    `;
+                }
+
+                tr.innerHTML = `
+                    <td style="font-weight: 500;">${lead.fullName}</td>
+                    <td>
+                        <a href="tel:${lead.phone}" class="call-btn">
+                            📞 ${lead.phone}
+                        </a>
+                    </td>
+                    <td>${lead.city}</td>
+                    <td style="font-size: 0.85rem; color: var(--text-secondary);">${formattedDate}</td>
+                    <td><span class="status-badge" style="background: rgba(255,255,255,0.05); color: var(--text-primary); border: 1px solid var(--border-color);">${lead.leadSource}</span></td>
+                    <td>
+                        <select class="status-select-table" onchange="changeStatus('${lead.id}', this.value)">
+                            <option value="טרם שויך" ${lead.status === 'טרם שויך' ? 'selected' : ''}>טרם שויך</option>
+                            <option value="ינון" ${lead.status === 'ינון' ? 'selected' : ''}>ינון המלך</option>
+                            <option value="דניאל" ${lead.status === 'דניאל' ? 'selected' : ''}>דניאל</option>
+                        </select>
+                    </td>
+                    <td>${subStatusHTML}</td>
+                    <td>
+                        <input type="text" value="${lead.notes || ''}" 
+                               placeholder="הוסף הערה..." 
+                               style="background: transparent; border: none; border-bottom: 1px dashed rgba(255,255,255,0.1); color: var(--text-primary); font-size: 0.9rem; padding: 4px; width: 100%; outline: none;"
+                               onchange="updateNotes('${lead.id}', this.value)">
+                    </td>
+                    <td>
+                        <button class="delete-btn" onclick="deleteLead('${lead.id}')">מחק 🗑️</button>
+                    </td>
+                `;
+
+                tableBody.appendChild(tr);
+            });
+        }
+
+        // הוספת ליד ידני חדש
+        function submitManualLead(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('manualName').value;
+            const phone = document.getElementById('manualPhone').value;
+            const city = document.getElementById('manualCity').value;
+            const leadSource = document.getElementById('manualSource').value || 'הקלדה ידנית';
+            const status = document.getElementById('manualStatus').value;
+            const notes = document.getElementById('manualNotes').value;
+
+            Database.addLead({ fullName, phone, city, leadSource, status, notes });
+            
+            toggleAddLeadForm();
+            updateDashboard();
+            populateSourceFilter();
+        }
+
+        // שינוי סטטוס ליד
+        function changeStatus(id, newStatus) {
+            Database.updateLeadStatus(id, newStatus);
+            updateDashboard();
+        }
+
+        // שינוי סטטוס עובד משני
+        function changeCandidateStatus(id, newCandidateStatus) {
+            Database.updateLeadCandidateStatus(id, newCandidateStatus);
+            updateDashboard();
+        }
+
+        // עדכון הערות ליד
+        function updateNotes(id, notes) {
+            Database.updateLeadNotes(id, notes);
+        }
+
+        // מחיקת ליד
+        function deleteLead(id) {
+            if (confirm('האם אתה בטוח שברצונך למחוק מועמד זה מהמערכת?')) {
+                Database.deleteLead(id);
+                updateDashboard();
+                populateSourceFilter();
+            }
+        }
+
+        // איפוס כל המערכת
+        function clearAllData() {
+            if (confirm('אזהרה חמורה: פעולה זו תמחק את כל הלידים השמורים במערכת! האם להמשיך?')) {
+                Database.clearDatabase();
+                updateDashboard();
+                populateSourceFilter();
+            }
+        }
+
+        // קרוסלת מוטיבציה
+        function initMotivationCarousel() {
+            const slides = document.querySelectorAll('.carousel-slide');
+            if (slides.length === 0) return;
+            let currentIndex = 0;
+            setInterval(() => {
+                slides[currentIndex].classList.remove('active');
+                currentIndex = (currentIndex + 1) % slides.length;
+                slides[currentIndex].classList.add('active');
+            }, 2000); // החלפת תמונה כל 2 שניות
+        }
+    </script>
 </body>
 </html>

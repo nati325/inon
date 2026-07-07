@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>טיפים להצלחה ועסקים | מוח לידים</title>
+    <!-- חיבור עיצוב -->
+    <link rel="stylesheet" href="style.css">
+    <!-- מודול אבטחה -->
+    <script src="auth.js"></script>
+</head>
+<body>
+
+    <!-- תפריט ניווט עליון -->
+    <header>
+        <div class="nav-container">
+            <div class="logo-section">
+                <span style="font-size: 1.8rem;">🧠</span>
+                <span class="logo-text">LEAD BRAIN</span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">דשבורד ראשי</a></li>
+                    <li><a href="yinon.html">ינון המלך 👑</a></li>
+                    <li><a href="daniel.html">דניאל תעבוד כבר 🚀</a></li>
+                    <li><a href="links.html">מרכז קישורים 🔗</a></li>
+                    <li class="active"><a href="tips.html">טיפים לעסק 💡</a></li>
+                </ul>
+            </nav>
+            <div class="user-info">
+                <span style="color: var(--text-secondary); font-size: 0.9rem;">מנהל מערכת</span>
+                <button class="logout-btn" onclick="Auth.logout()">התנתק 🚪</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container animate-fade-in">
+        
+        <!-- באנר כותרת ראשי -->
+        <div class="welcome-banner" style="border-color: #ff007f; background: linear-gradient(135deg, rgba(255, 0, 127, 0.05), rgba(0, 0, 0, 0.8));">
+            <div class="welcome-text">
+                <h1>טיפים יומיים להתקדמות בעסק 💡</h1>
+                <p>הכוח לסגור יותר עסקאות ולגייס מועמדים ברמה הגבוהה ביותר. התכנים מתעדכנים בכל יום באופן אוטומטי!</p>
+            </div>
+            <div>
+                <span style="font-size: 4rem; filter: drop-shadow(0 0 10px #ff007f);">🔥</span>
+            </div>
+        </div>
+
+        <!-- מדור טיפ היום הדינמי -->
+        <div class="add-lead-card animate-fade-in" style="border-color: #ff007f; background: rgba(255, 0, 127, 0.03); box-shadow: 0 0 20px rgba(255, 0, 127, 0.1);">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+                <span style="background: var(--secondary-gradient); color: white; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 0.85rem;">הטיפ המומלץ של היום</span>
+                <span id="currentDateBadge" style="color: var(--text-secondary); font-size: 0.85rem;"></span>
+            </div>
+            <h2 id="featuredTipTitle" style="color: #ff007f; font-size: 1.8rem; margin-bottom: 12px; font-weight: 700;">טוען טיפ יומי...</h2>
+            <p id="featuredTipContent" style="font-size: 1.1rem; line-height: 1.6; color: var(--text-primary);"></p>
+        </div>
+
+        <h2 style="color: #ff007f; margin-top: 40px; margin-bottom: 20px; font-weight: 700;">ספריית טיפים להתפתחות עסקית 📚</h2>
+
+        <!-- גריד כל הטיפים -->
+        <div class="links-grid" id="tipsGrid" style="margin-bottom: 40px;">
+            <!-- יוזן דינמית על ידי Javascript -->
+        </div>
+
+    </div>
+
+    <script>
+        // מאגר 12 טיפים מובילים לעסקים וגיוס עובדים
+        const businessTips = [
+            {
+                title: "חוק 5 הדקות ליצירת קשר",
+                content: "ליד שחוזרים אליו תוך 5 דקות מהרגע שהשאיר פרטים הוא בעל סיכוי גבוה פי 9 להיסגר! מהירות התגובה יוצרת רושם מקצועי ואיכותי."
+            },
+            {
+                title: "הקשבה פעילה של 80/20",
+                content: "בשיחות מכירה או גיוס, תן למועמד לדבר 80% מהזמן ודבר רק 20%. הקשב לכאב, לרצון ולרקע שלו כדי להציע את המשרה המתאימה בדיוק עבורו."
+            },
+            {
+                title: "ניהול מעקבים עקבי (Follow-Up)",
+                content: "רוב המועמדים או העסקאות נסגרים רק בשיחת המעקב הרביעית או החמישית. אל תפחד להתקשר שוב ללידים שלא ענו בפעם הראשונה או ביקשו לחשוב על זה."
+            },
+            {
+                title: "שיחת הכנה תיאום ציפיות",
+                content: "לפני שאתה שולח עובד לסוכנות או ראיון, עשה איתו שיחת סימולציה קצרה של דקה. הסבר לו איך להציג את עצמו ומה לדבר, זה יעלה את סיכויי הקבלה ב-50%."
+            },
+            {
+                title: "הצג יתרונות, לא תיאור תפקיד",
+                content: "אנשים לא מחפשים רק עבודה, הם מחפשים נוחות ושכר. במקום להגיד 'עבודה במשמרות', תגיד 'שכר גבוה, מענקים מטורפים והתחלה מיידית בלי ניסיון!'."
+            },
+            {
+                title: "בניית אמון אישי בשיחה",
+                content: "פנה למועמד בשמו הפרטי לפחות 3 פעמים במהלך השיחה. השתמש בטונציה רגועה ומזמינה המראה שאכפת לך מההצלחה המקצועית שלו."
+            },
+            {
+                title: "סגור את הפינה במקום",
+                content: "כשאתה מסיים שיחה מוצלחת, אל תגיד 'נדבר מחר'. קבע יום ושעה מדויקים: 'אני שולח לך את הפרטים כעת בווטסאפ, נדבר מחר בשעה 11:00 בבוקר לסגירת הפרטים האחרונים'."
+            },
+            {
+                title: "ניתוח סיבות לסירוב",
+                content: "כשמועמד מסרב או אומר 'לא מתאים', שאל בנימוס 'מה הסיבה העיקרית?'. הבנת ההתנגדות (שכר, מרחק, שעות) תאפשר לך להציע משרה חלופית מתאימה יותר."
+            },
+            {
+                title: "יצירת דחיפות ובלעדיות",
+                content: "השתמש באפקט מחסור להאצת קבלת ההחלטות: 'נשארו לי רק עוד 2 תקנים פתוחים באזור המגורים שלך שמציעים את השכר הזה. בוא נשלח את הפרטים כעת שלא תפספס'."
+            },
+            {
+                title: "השראה מוטיבציונית יומית",
+                content: "אנרגיה גבוהה עוברת בטלפון. לפני שאתה מתחיל סבב שיחות, שתה מים, חייך (כן, חיוך נשמע בקול שלך!) ותתחיל את השיחה בביטחון מוחלט."
+            },
+            {
+                title: "שאלות פתוחות במקום סגורות",
+                content: "במקום לשאול 'רוצה לעבוד בזה?' שאל 'איזה סוג של עבודה הכי מעניין אותך כרגע?'. זה יגרום למועמד לשתף פעולה ולספק מידע בעל ערך."
+            },
+            {
+                title: "ההצלחה של אתמול לא קשורה להיום",
+                content: "כל יום הוא דף נקי. גם אם אתמול לא סגרת אף מועמד, היום זה יום חדש לגמרי עם מאגר לידים טרי שמחכה שתפנה אליו ותסגור אותו!"
+            }
+        ];
+
+        window.addEventListener('load', () => {
+            renderFeaturedTip();
+            renderAllTipsGrid();
+        });
+
+        // בחירת טיפ יומי משתנה אוטומטית לפי יום החודש (1 עד 31)
+        function renderFeaturedTip() {
+            const today = new Date();
+            const dayOfMonth = today.getDate(); // יום בחודש (1-31)
+            
+            // תאריך ידידותי בעברית
+            const dateStr = today.toLocaleDateString('he-IL', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+            document.getElementById('currentDateBadge').textContent = dateStr;
+
+            // שימוש בשארית חלוקה כדי לבחור טיפ מתוך ה-12 הזמינים
+            const tipIndex = (dayOfMonth - 1) % businessTips.length;
+            const featuredTip = businessTips[tipIndex];
+
+            document.getElementById('featuredTipTitle').textContent = featuredTip.title;
+            document.getElementById('featuredTipContent').textContent = featuredTip.content;
+        }
+
+        // רינדור כל הטיפים בגרפיקת ניאון ורוד
+        function renderAllTipsGrid() {
+            const grid = document.getElementById('tipsGrid');
+            grid.innerHTML = '';
+
+            businessTips.forEach((tip, index) => {
+                const card = document.createElement('div');
+                card.className = 'link-card animate-fade-in';
+                card.style.height = 'auto'; // גובה גמיש לפי התוכן
+                card.style.animationDelay = `${index * 0.05}s`;
+                card.style.borderColor = 'rgba(255, 0, 127, 0.15)';
+
+                card.innerHTML = `
+                    <div style="display: flex; flex-direction: column; gap: 12px; justify-content: flex-start; height: 100%;">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <span style="font-size: 1.5rem;">💡</span>
+                            <span class="link-stat" style="background: rgba(0, 242, 254, 0.1); color: #00f2fe;">טיפ ${index + 1}</span>
+                        </div>
+                        <h3 style="color: #ff007f; font-size: 1.2rem; font-weight: 700; margin-bottom: 4px;">${tip.title}</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-primary); line-height: 1.5;">${tip.content}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
